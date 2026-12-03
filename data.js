@@ -6,7 +6,7 @@
  * links 可选，用于放 GitHub / 文档等次要入口。
  * ========================================================= */
 window.AI_HOME_DATA = {
-  updated: "2026-12-02",
+  updated: "2026-12-03",
 
   categories: [
     { id: "learning", name: "学习课程" },
@@ -38,7 +38,7 @@ window.AI_HOME_DATA = {
     {
       id: "cs146s",
       name: "CS146S: The Modern Software Developer",
-      url: "https://cs146s.stanford.edu/",
+      url: "https://themodernsoftware.dev/",
       category: "learning",
       description:
         "Stanford 的前沿课程，讲如何与 AI 编码 agent 协作构建软件：agent 上下文与工具、可运行规格、人机反复构建与评估的循环，以及「工厂式」开发范式。讲师 Mihail Eric。",
