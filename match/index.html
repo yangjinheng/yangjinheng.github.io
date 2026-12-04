@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A股撮合规则与撮合算法</title>
+  <meta name="description" content="从委托到成交：沪深交易所竞价撮合规则、集合竞价与连续竞价算法、两市差异，以及可交互的订单簿演示。">
+  <meta name="theme-color" content="#f4f7fb">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../">← AI Home</a>
+      <span class="topbar-title">撮合规则解读</span>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="match-panel">
+      <div class="match-intro">
+        <div class="panel-head">
+          <div>
+            <h1>A股撮合规则与撮合算法</h1>
+            <p>从一笔委托进入交易所，到买卖双方最终成交。先理解沪深两市共同遵循的规则，再看两种竞价方式和交易所之间的细节差异。</p>
+          </div>
+          <div class="intro-date">依据 2026 年修订版交易规则</div>
+        </div>
+        <div class="match-meta">
+          <span class="match-pill primary">适用范围：沪深交易所竞价交易</span>
+          <span class="match-pill">依据：2026 年修订交易规则</span>
+          <span class="match-pill ok">核心：价格优先、时间优先</span>
+        </div>
+      </div>
+
+      <!-- 01 -->
+      <section class="paper" id="s01">
+        <header class="section-head">
+          <span class="match-chapter">01</span>
+          <div class="match-chapter-body">
+            <span class="match-level-tag">流程</span>
+            <h2>一笔订单如何完成交易</h2>
+            <p>从投资者下单到最终成交，中间经过券商、交易所主机和撮合引擎三个环节。</p>
+          </div>
+        </header>
+
+        <div class="match-flow match-flow-5">
+          <div class="match-flow-step">
+            <span>投资者</span>
+            <strong>投资者下单</strong>
+            <p>买入 / 卖出<br>限价 / 市价</p>
+          </div>
+          <div class="match-flow-step">
+            <span>券商</span>
+            <strong>证券公司</strong>
+            <p>接收委托<br>校验资金或证券</p>
+          </div>
+          <div class="match-flow-step">
+            <span>交易所</span>
+            <strong>交易所主机</strong>
+            <p>接收申报<br>进入订单簿</p>
+          </div>
+          <div class="match-flow-step">
+            <span>撮合</span>
+            <strong>撮合引擎</strong>
+            <p>按竞价规则<br>判断是否成交</p>
+          </div>
+          <div class="match-flow-step">
+            <span>交收</span>
+            <strong>成交与交收</strong>
+            <p>生成成交记录<br>后续清算交收</p>
+          </div>
+        </div>
+
+        <div class="match-callout-block">
+          <p>注意区分：投资者向券商提交的是“委托”；券商向交易所发送的是“申报”；交易所主机根据规则撮合后，才形成“成交”。</p>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="paper" id="s02">
+        <header class="section-head">
+          <span class="match-chapter">02</span>
+          <div class="match-chapter-body">
+            <span class="match-level-tag">基础规则</span>
+            <h2>沪深两市共同遵循的基础规则</h2>
+            <p>竞价方式和成交排序是两所共同的地基，后面的算法都建立在这两条上。</p>
+          </div>
+        </header>
+
+        <div class="match-principles">
+          <div class="match-principle">
+            <span class="match-badge">第一层 · 竞价方式</span>
+            <strong>集合竞价 + 连续竞价</strong>
+            <p>集合竞价：一段时间内集中撮合。连续竞价：买卖申报逐笔、连续撮合。</p>
+          </div>
+          <div class="match-principle">
+            <span class="match-badge">第二层 · 成交排序</span>
+            <strong>价格优先 + 时间优先</strong>
+            <p>先比较价格；买卖方向和价格相同，再比较交易主机接受申报的时间。</p>
+          </div>
+        </div>
+
+        <div class="match-priority">
+          <div>
+            <b><span class="match-buy">买入方向</span>：价格越高越优先</b>
+            <span>高价买单排在低价买单前面。</span>
+          </div>
+          <div>
+            <b><span class="match-sell">卖出方向</span>：价格越低越优先</b>
+            <span>低价卖单排在高价卖单前面。</span>
+          </div>
+        </div>
+
+        <div class="match-callout-block ok">
+          <p>时间优先不是投资者点击下单的本地时间，而是以交易主机接受申报的时间确定先后顺序。</p>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="paper" id="s03">
+        <header class="section-head">
+          <span class="match-chapter">03</span>
+          <div class="match-chapter-body">
+            <span class="match-level-tag">算法</span>
+            <h2>两种撮合算法：集合竞价与连续竞价</h2>
+            <p>同一交易日内，交易主机按时间切换撮合方式：开盘、收盘集中撮合，盘中逐笔撮合。</p>
+          </div>
+        </header>
+
+        <div class="match-tabbar">
+          <div class="period-tabs" role="tablist" aria-label="撮合算法">
+            <button class="period-tab active" type="button" role="tab" aria-selected="true" data-algo="collect">集合竞价</button>
+            <button class="period-tab" type="button" role="tab" aria-selected="false" data-algo="continuous">连续竞价</button>
+          </div>
+        </div>
+
+        <div class="match-tab-body" data-algo-panel="collect">
+          <h3>集合竞价：先汇总，再一次性确定成交价</h3>
+          <p>交易主机在规定时间内收集有效买卖申报，根据成交价格确定原则选出一个成交价；所有可成交申报按这个统一价格成交。</p>
+
+          <div class="match-timebar">
+            <div class="match-time active">
+              <b>9:15–9:25</b>
+              <span>开盘集合竞价</span>
+            </div>
+            <div class="match-time">
+              <b>14:57–15:00</b>
+              <span>收盘集合竞价</span>
+            </div>
+          </div>
+
+          <h3>成交价如何选出？</h3>
+          <ol class="match-steps">
+            <li>选出能够实现<strong>最大成交量</strong>的价格。</li>
+            <li>在该价格下，高于成交价的买入申报、低于成交价的卖出申报应全部成交。</li>
+            <li>与成交价相同的买方或卖方，至少有一方能够全部成交。</li>
+            <li>若仍有多个候选价格，按交易所各自的进一步规则确定最终价格。</li>
+          </ol>
+
+          <div class="match-callout-block warn">
+            <p><strong>关键理解：</strong>集合竞价不是简单地取买一和卖一的中间价，也不是按订单到达顺序逐笔成交。它先确定统一成交价，再按价格优先、时间优先分配成交数量。</p>
+          </div>
+        </div>
+
+        <div class="match-tab-body" data-algo-panel="continuous" hidden>
+          <h3>连续竞价：新订单进入后，立即检查能否成交</h3>
+          <p>交易主机逐笔处理新申报。买卖价格能够匹配时，按规则立即成交；不能匹配的申报留在订单簿中等待。</p>
+
+          <div class="match-principles match-principles-inline">
+            <div class="match-principle">
+              <span class="match-badge">买单主动成交</span>
+              <strong>买价 ≥ 当前最低卖价</strong>
+              <p>以订单簿中当时最低卖出申报价格成交。</p>
+            </div>
+            <div class="match-principle">
+              <span class="match-badge">卖单主动成交</span>
+              <strong>卖价 ≤ 当前最高买价</strong>
+              <p>以订单簿中当时最高买入申报价格成交。</p>
+            </div>
+          </div>
+
+          <div class="match-callout-block ok">
+            <p>连续竞价的成交价通常取订单簿中已有对手方的价格，而不是新订单主动报出的价格。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="paper" id="s04">
+        <header class="section-head">
+          <span class="match-chapter">04</span>
+          <div class="match-chapter-body">
+            <span class="match-level-tag">差异</span>
+            <h2>沪深交易所：共同规则与关键差异</h2>
+            <p>整体撮合框架相同，差异主要体现在集合竞价多候选价格的最终选择，以及部分申报细节。</p>
+          </div>
+        </header>
+
+        <div class="table-scroll" tabindex="0" aria-label="沪深交易所规则对比表，可横向滚动">
+          <table class="match-table match-table-diff">
+            <thead>
+              <tr>
+                <th>比较项目</th>
+                <th><span class="match-exchange sse">上交所</span></th>
+                <th><span class="match-exchange szse">深交所</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="match-group-row"><td colspan="3">共同规则</td></tr>
+              <tr>
+                <td>竞价方式</td>
+                <td>集合竞价、连续竞价</td>
+                <td>相同</td>
+              </tr>
+              <tr>
+                <td>基本排序</td>
+                <td>价格优先、时间优先</td>
+                <td>相同</td>
+              </tr>
+
+              <tr class="match-group-row"><td colspan="3">集合竞价</td></tr>
+              <tr>
+                <td>集合竞价首要条件</td>
+                <td>最大成交量；更优价格申报全部成交；同价至少一方全部成交</td>
+                <td>相同</td>
+              </tr>
+              <tr>
+                <td>多个候选价的处理</td>
+                <td>
+                  <strong>先选未成交量最小的价格</strong>；仍有多个时，取其中间价<button class="match-order-mark" type="button" data-tip-key="sse-auction">原文</button>
+                  <span class="match-original-ref">上交所交易规则 3.5.2</span>
+                </td>
+                <td>
+                  <strong>先选买卖累计申报量差最小的价格</strong>；仍相同时，开盘取最接近即时行情显示的前收盘价，盘中及收盘取最接近最近成交价<button class="match-order-mark" type="button" data-tip-key="szse-auction">原文</button>
+                  <span class="match-original-ref">深交所交易规则 3.4.3</span>
+                </td>
+              </tr>
+              <tr>
+                <td>开盘 / 收盘集合竞价时间</td>
+                <td>9:15–9:25 / 14:57–15:00</td>
+                <td>相同</td>
+              </tr>
+              <tr>
+                <td>集合竞价撤单限制</td>
+                <td>9:20–9:25、14:57–15:00 不接受撤单</td>
+                <td>相同</td>
+              </tr>
+
+              <tr class="match-group-row"><td colspan="3">连续竞价</td></tr>
+              <tr>
+                <td>连续竞价成交价</td>
+                <td>买价等于卖价，按该价；买价高于卖方最低价，按卖方最低价；卖价低于买方最高价，按买方最高价</td>
+                <td>相同</td>
+              </tr>
+              <tr>
+                <td>市价申报类型</td>
+                <td>
+                  <div class="match-original">
+                    <p class="match-order-item">（一）最优5档即时成交剩余撤销申报<button class="match-order-mark" type="button" data-tip-key="sse-mo-1">原文</button></p>
+                    <p class="match-order-item">（二）最优5档即时成交剩余转限价申报<button class="match-order-mark" type="button" data-tip-key="sse-mo-2">原文</button></p>
+                    <p class="match-order-item">（三）本方最优价格申报<button class="match-order-mark" type="button" data-tip-key="sse-mo-3">原文</button></p>
+                    <p class="match-order-item">（四）对手方最优价格申报<button class="match-order-mark" type="button" data-tip-key="sse-mo-4">原文</button></p>
+                    <p class="match-order-plain">（五）本所规定的其他方式。</p>
+                  </div>
+                  <span class="match-original-ref">上交所交易规则 3.3.4</span>
+                </td>
+                <td>
+                  <div class="match-original">
+                    <p class="match-order-sub">与上交所相同（3 类）</p>
+                    <p class="match-order-item">对手方最优价格申报<button class="match-order-mark" type="button" data-tip-key="szse-mo-1">原文</button></p>
+                    <p class="match-order-item">本方最优价格申报<button class="match-order-mark" type="button" data-tip-key="szse-mo-2">原文</button></p>
+                    <p class="match-order-item">最优五档即时成交剩余撤销申报<button class="match-order-mark" type="button" data-tip-key="szse-mo-3">原文</button></p>
+                    <p class="match-order-sub">与上交所不同（3 处）</p>
+                    <p class="match-order-item"><span class="match-order-flag">独有：</span>即时成交剩余撤销申报<button class="match-order-mark" type="button" data-tip-key="szse-mo-4">原文</button></p>
+                    <p class="match-order-item"><span class="match-order-flag">独有：</span>全额成交或撤销申报<button class="match-order-mark" type="button" data-tip-key="szse-mo-5">原文</button></p>
+                    <p class="match-order-item"><span class="match-order-flag">无：</span>最优5档即时成交剩余转限价申报 <span class="match-order-note">（上交所独有）</span></p>
+                  </div>
+                  <span class="match-original-ref">深交所交易规则 3.3.4</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="match-callout-block warn">
+          <p><strong>最值得记住的差异：</strong>集合竞价出现多个满足基本条件的候选价格时，沪市按“未成交量最小 → 中间价”处理；深市按“买卖累计申报量差最小 → 参考即时行情显示的前收盘价或最近成交价”处理。不要把两套规则混写成一套。</p>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="paper" id="s05">
+        <header class="section-head">
+          <span class="match-chapter">05</span>
+          <div class="match-chapter-body">
+            <span class="match-level-tag">演示</span>
+            <h2>用一个订单簿理解集合竞价与连续竞价</h2>
+            <p>切换两种竞价方式，加入新的价格和数量，观察订单簿、候选价格与撮合结果如何变化。</p>
+          </div>
+        </header>
+
+        <div class="match-demo" id="demo">
+          <div class="match-demo-head">
+            <div class="period-tabs" role="tablist" aria-label="演示竞价方式">
+              <button class="period-tab active" type="button" role="tab" aria-selected="true" data-demo-mode="collect">集合竞价</button>
+              <button class="period-tab" type="button" role="tab" aria-selected="false" data-demo-mode="continuous">连续竞价</button>
+            </div>
+            <button class="ghost" type="button" id="demo-reset">重置示例</button>
+          </div>
+
+          <p class="match-demo-hint" id="demo-hint"></p>
+
+          <form class="match-order-form" id="demo-form">
+            <label class="match-field">方向
+              <select id="demo-side">
+                <option value="buy">买入</option>
+                <option value="sell">卖出</option>
+              </select>
+            </label>
+            <label class="match-field">价格（元）
+              <input id="demo-price" type="number" step="0.01" min="0.01" inputmode="decimal" value="10.06">
+            </label>
+            <label class="match-field">数量（股）
+              <input id="demo-qty" type="number" step="100" min="100" inputmode="numeric" value="500">
+            </label>
+            <button class="primary" type="submit">加入订单</button>
+          </form>
+          <p class="match-demo-error" id="demo-error" hidden></p>
+
+          <div class="match-priceboard" id="priceboard">
+            <div class="price-main">
+              <span class="price-label" id="price-label">参考成交价</span>
+              <div class="price-line">
+                <strong class="price-value" id="price-value">—</strong>
+                <span class="price-unit">元</span>
+                <span class="price-delta" id="price-delta" hidden></span>
+              </div>
+              <span class="price-sub" id="price-sub"></span>
+            </div>
+            <div class="price-spark-wrap" id="spark-wrap" hidden>
+              <svg class="price-spark" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true">
+                <polyline id="spark-line" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                <circle id="spark-dot" r="2.4" fill="currentColor"></circle>
+              </svg>
+              <span class="spark-range" id="spark-range"></span>
+            </div>
+            <div class="price-spark-empty" id="spark-empty">加入订单后，这里显示价格变化轨迹</div>
+          </div>
+
+          <div class="match-hover-note" id="hover-note"></div>
+
+          <div class="match-books">
+            <div class="match-book">
+              <div class="match-book-title">卖盘（从低价到高价）</div>
+              <table>
+                <thead>
+                  <tr><th>卖价</th><th>数量</th></tr>
+                </thead>
+                <tbody id="sell-body"></tbody>
+              </table>
+            </div>
+            <div class="match-book">
+              <div class="match-book-title">买盘（从高价到低价）</div>
+              <table>
+                <thead>
+                  <tr><th>买价</th><th>数量</th></tr>
+                </thead>
+                <tbody id="buy-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="match-book match-calc" id="calc" hidden>
+            <div class="match-book-title">候选价格与可成交量（股）</div>
+            <table>
+              <thead>
+                <tr><th>候选价格</th><th>买入累计（≥ 该价）</th><th>卖出累计（≤ 该价）</th><th>可成交量</th></tr>
+              </thead>
+              <tbody id="calc-body"></tbody>
+            </table>
+          </div>
+
+          <div class="match-result" id="demo-result"></div>
+
+          <p class="match-demo-note">演示中的价格与数量仅用于说明撮合逻辑；集合竞价并列价格按沪市规则简化处理（未成交量最小，仍并列取中间价）。</p>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="paper" id="s06">
+        <header class="section-head">
+          <span class="match-chapter">06</span>
+          <div class="match-chapter-body">
+            <span class="match-level-tag">答疑</span>
+            <h2>进一步理解时，容易混淆的概念</h2>
+            <p>五个高频疑问，对应前面规则和算法里最容易读错的地方。</p>
+          </div>
+        </header>
+
+        <div class="match-clauses">
+          <details open>
+            <summary>价格优先与时间优先，谁先起作用？</summary>
+            <p>先比较价格。同方向、同价格的申报，再按交易主机接受申报的时间排序。不能理解为所有订单都简单按时间排队。</p>
+          </details>
+          <details>
+            <summary>集合竞价是不是也遵循价格优先、时间优先？</summary>
+            <p>是。集合竞价先确定统一成交价格，再根据价格优先、时间优先原则确定可成交申报及成交数量。</p>
+          </details>
+          <details>
+            <summary>集合竞价没有成交的订单会怎样？</summary>
+            <p>符合规则且仍有效的未成交申报，可按规则进入当日后续竞价阶段；部分市价申报类型另有处理规定。</p>
+          </details>
+          <details>
+            <summary>集合竞价虚拟参考价就是最终开盘价吗？</summary>
+            <p>不是。虚拟参考价格是根据当前有效申报按集合竞价规则模拟计算并即时揭示的参考信息，最终成交价以实际撮合结果为准。</p>
+          </details>
+          <details>
+            <summary>大宗交易属于这里讨论的竞价撮合吗？</summary>
+            <p>不完全属于。大宗交易有协议大宗交易、盘后定价大宗交易等独立规则，不应与普通竞价交易的集合竞价、连续竞价混为一谈。</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="match-source">
+        <b>规则依据</b>
+        <p>《上海证券交易所交易规则（2026年修订）》：第2.4.2条、第3.3.1条、第3.3.4条、第3.4.1–3.4.2条、第3.5.1–3.5.3条。</p>
+        <p>《深圳证券交易所交易规则（2026年修订）》：第2.3.2条、第3.3.1条、第3.3.4条、第3.4.1–3.4.4条。</p>
+        <b class="match-source-refs">参考文献</b>
+        <p class="match-source-link">
+          <a href="https://www.sse.com.cn/lawandrules/sselawsrules2025/trade/universal/c/c_20260424_10816492.shtml" target="_blank" rel="noreferrer">上海证券交易所交易规则（2026年修订）</a>
+        </p>
+        <p class="match-source-link">
+          <a href="https://docs.static.szse.cn/www/lawrules/rule/trade/current/W020260424690713155663.pdf" target="_blank" rel="noreferrer">深圳证券交易所交易规则（2026年修订）</a>
+        </p>
+        <p>注：本页聚焦沪深市场普通证券竞价交易的通用撮合机制。不同板块、证券品种及特殊交易安排可能另有规定；具体适用时应以交易所现行规则及专项业务规则为准。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <p>撮合规则解读 · 依据 2026 年修订版沪深交易规则</p>
+  </footer>
+
+  <div id="tip" class="match-tip-card" role="tooltip" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
  * links 可选，用于放 GitHub / 文档等次要入口。
  * ========================================================= */
 window.AI_HOME_DATA = {
-  updated: "2026-12-03",
+  updated: "2026-12-04",
 
   categories: [
     { id: "learning", name: "学习课程" },
@@ -20,6 +20,26 @@ window.AI_HOME_DATA = {
   ],
 
   sites: [
+    {
+      id: "match-rules",
+      name: "A股撮合规则与撮合算法",
+      url: "match/",
+      domain: "yangjinheng.github.io",
+      category: "finance",
+      description:
+        "把沪深交易所竞价交易规则整理成可交互的解读：集合竞价与连续竞价的成交价确定、价格优先与时间优先、市价申报类型，以及一个可加入订单观察订单簿变化的演示。",
+      tags: ["A股", "撮合规则", "订单簿", "本站"],
+    },
+    {
+      id: "lingoflow",
+      name: "LingoFlow 语流",
+      url: "english-labs/",
+      domain: "yangjinheng.github.io",
+      category: "learning",
+      description:
+        "面向成年人的极简英语学习 PWA：同类词连续速刷、经典短文逐段跟读与词级评分。纯静态、离线可用，学习记录只保存在本机。",
+      tags: ["英语学习", "PWA", "离线", "本站"],
+    },
     {
       id: "modern-web-guidance",
       name: "Modern Web Guidance",

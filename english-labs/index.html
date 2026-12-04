@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="LingoFlow 语流：同类词连续刷，经典短文跟读。">
+  <meta name="theme-color" content="#F4F1EA">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LingoFlow">
+  <title>LingoFlow 语流</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preload" href="./fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    (() => {
+      try {
+        const settings = JSON.parse(localStorage.getItem('lf_settings_v1') || '{}');
+        const mode = settings.themeMode || 'system';
+        document.documentElement.dataset.theme = mode;
+        const dark = mode === 'dark'
+          || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#111311' : '#F4F1EA';
+      } catch {
+        document.documentElement.dataset.theme = 'system';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="boot" aria-hidden="true">LINGOFLOW</div>
+  </div>
+  <noscript>
+    <p class="noscript">LingoFlow 需要启用 JavaScript 才能运行。</p>
+  </noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
