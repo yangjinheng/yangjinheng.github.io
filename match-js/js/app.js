@@ -107,7 +107,7 @@
 
   // 600519 逐笔约 4.6MB，部分手机无法一次加载：拆成 4 块（每块约 1.1MB，见 tools/split_data.js），
   // 首块到达即可回放，其余分块在后台按序续传、追加进回放数据。
-  var DATA_V = '22';
+  var DATA_V = '23';
   var DATA_CHUNKS = { '600519': [1, 2, 3] };  // 首块在 600519.js 内
   var dataLoading = {};
 
@@ -172,7 +172,7 @@
     var meta = window.loadZB(code);
     if (!meta) {
       var loadTok = ++loadToken;
-      toast(stockName(code) + ' 数据加载中…');
+      toast('v23 · ' + stockName(code) + ' 数据加载中…');
       loadStockData(code).then(function (ok) {
         if (loadTok !== loadToken) return;
         if (ok) { selectStock(code); return; }
@@ -188,7 +188,7 @@
             return;
           }
         }
-        toast(stockName(code) + ' 数据加载失败，请检查网络后重试');
+        toast(stockName(code) + ' 数据加载失败（v23），请检查网络后重试');
       });
       return;
     }
