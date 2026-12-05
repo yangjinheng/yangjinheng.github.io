@@ -8,6 +8,20 @@ require('../js/chart.js');
 require('../js/zb.js');
 require('../js/data/001259.js');
 require('../js/data/600519.js');
+require('../js/data/600519-1.js');
+require('../js/data/600519-2.js');
+require('../js/data/600519-3.js');
+
+// 600519 数据分块存储：合并回完整 rows 再校验
+(function () {
+  const zb = global.window.ZB['600519'];
+  const chunks = global.window.ZB_CHUNKS || {};
+  ['1', '2', '3'].forEach(function (i) {
+    const c = chunks['600519-' + i];
+    if (c) zb.rows = zb.rows.concat(c);
+  });
+  zb.ticks = null;
+})();
 
 const zbCsv = require('./zb_csv');
 

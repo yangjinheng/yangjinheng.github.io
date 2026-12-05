@@ -105,21 +105,67 @@
     return code;
   }
 
-  // 600519 逐笔约 4.6MB，弱网/低内存手机上首屏同步加载可能失败：
-  // 改为按需异步加载，失败后再点一次即重试。
-  var DATA_V = '21';
+  // 600519 逐笔约 4.6MB，部分手机无法一次加载：拆成 4 块（每块约 1.1MB，见 tools/split_data.js），
+  // 首块到达即可回放，其余分块在后台按序续传、追加进回放数据。
+  var DATA_V = '22';
+  var DATA_CHUNKS = { '600519': [1, 2, 3] };  // 首块在 600519.js 内
   var dataLoading = {};
+
+  function loadScript(src) {
+    return new Promise(function (resolve) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(true); };
+      s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+    });
+  }
+
   function loadStockData(code) {
     if (window.loadZB(code)) return Promise.resolve(true);
     if (dataLoading[code]) return dataLoading[code];
-    dataLoading[code] = new Promise(function (resolve) {
-      var s = document.createElement('script');
-      s.src = 'js/data/' + code + '.js?v=' + DATA_V;
-      s.onload = function () { resolve(!!window.loadZB(code)); };
-      s.onerror = function () { delete dataLoading[code]; resolve(false); };
-      document.head.appendChild(s);
+    dataLoading[code] = loadScript('js/data/' + code + '.js?v=' + DATA_V).then(function (ok) {
+      if (!ok || !window.loadZB(code)) { delete dataLoading[code]; return false; }
+      loadRemainingChunks(code);
+      return true;
     });
     return dataLoading[code];
+  }
+
+  // 后台按序续传分块；失败重试一次，仍失败则停止（已加载部分可正常回放）
+  function loadRemainingChunks(code) {
+    var rest = DATA_CHUNKS[code];
+    if (!rest || !rest.length) return;
+    var idx = rest[0];
+    var src = 'js/data/' + code + '-' + idx + '.js?v=' + DATA_V;
+    loadScript(src).then(function (ok) {
+      if (!ok) {
+        return loadScript(src).then(function (ok2) {
+          if (!ok2) return;
+          rest.shift();
+          appendChunk(code, idx);
+          loadRemainingChunks(code);
+        });
+      }
+      rest.shift();
+      appendChunk(code, idx);
+      loadRemainingChunks(code);
+    });
+  }
+
+  function appendChunk(code, idx) {
+    var chunk = window.ZB_CHUNKS && window.ZB_CHUNKS[code + '-' + idx];
+    if (!chunk || !chunk.length) return;
+    var meta = window.ZB[code];
+    if (!meta) return;
+    meta.rows = meta.rows.concat(chunk);
+    meta.ticks = null;  // 失效缓存，重建逐笔
+    window.loadZB(code);
+    if (state.code === code) {
+      state.meta = meta;
+      state.ticks = meta.ticks;
+      if (chart) chart.setData(window.Chart.build(state.ticks, state.meta));
+    }
   }
 
   function selectStock(code) {
