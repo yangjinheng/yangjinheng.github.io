@@ -364,11 +364,8 @@ input:focus, select:focus { outline: 1px solid var(--accent); }
 }
 
 @media (max-width: 520px) {
-  .s-name { display: none; }
-}
-
-@media (max-width: 520px) {
-  .s-name { display: none; }
+  /* 窄屏显示名称、隐藏代码 */
+  .s-code { display: none; }
 
   main { gap: 8px; padding: 8px 10px 12px; }
   #chart { height: 220px; }

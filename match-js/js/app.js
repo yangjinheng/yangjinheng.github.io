@@ -644,7 +644,10 @@
       nm.className = 's-name';
       nm.textContent = s.name + ' ';
       b.appendChild(nm);
-      b.appendChild(document.createTextNode(s.code));
+      var cd = document.createElement('span');
+      cd.className = 's-code';
+      cd.textContent = s.code;
+      b.appendChild(cd);
       b.addEventListener('click', function () { selectStock(s.code); });
       nav.appendChild(b);
     });
