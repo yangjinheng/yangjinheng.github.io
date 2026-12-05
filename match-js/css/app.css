@@ -49,6 +49,9 @@ body {
   font-size: 13px;
   white-space: nowrap;
 }
+
+/* 移动端触摸：去掉双击缩放判定，点击立即派发 */
+button, select { touch-action: manipulation; }
 .stocks button.active { border-color: var(--accent); color: #fff; background: #1b2b4a; }
 
 .phase {
@@ -322,7 +325,8 @@ input:focus, select:focus { outline: 1px solid var(--accent); }
   .stocks button {
     flex: 1;
     min-width: 0;
-    padding: 7px 4px;
+    min-height: 42px;
+    padding: 8px 4px;
     font-size: 12px;
     overflow: hidden;
     text-overflow: ellipsis;
