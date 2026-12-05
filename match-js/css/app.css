@@ -53,6 +53,27 @@ body {
 /* 移动端触摸：去掉双击缩放判定，点击立即派发 */
 button, select { touch-action: manipulation; }
 .stocks button.active { border-color: var(--accent); color: #fff; background: #1b2b4a; }
+.stocks button:active { border-color: var(--accent); transform: scale(0.97); }
+
+/* 切换反馈浮层 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(8px);
+  background: #1b2b4a;
+  border: 1px solid var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .phase {
   margin-left: auto;
@@ -319,9 +340,9 @@ input:focus, select:focus { outline: 1px solid var(--accent); }
     padding-top: max(7px, env(safe-area-inset-top));
   }
   .brand { display: none; }
-  .transport { order: 0; flex: 1 0 100%; gap: 8px; }
+  .transport { flex: 1 0 100%; gap: 8px; }
   .transport select { width: 64px; padding: 5px 6px; font-size: 12px; }
-  .stocks { order: 1; flex: 1; min-width: 0; gap: 6px; }
+  .stocks { flex: 1; min-width: 0; gap: 6px; }
   .stocks button {
     flex: 1;
     min-width: 0;
@@ -331,8 +352,8 @@ input:focus, select:focus { outline: 1px solid var(--accent); }
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .phase { order: 2; margin-left: 0; font-size: 11px; padding: 2px 7px; flex: none; }
-  .clock { order: 3; min-width: 0; font-size: 13px; flex: none; }
+  .phase { margin-left: 0; font-size: 11px; padding: 2px 7px; flex: none; }
+  .clock { min-width: 0; font-size: 13px; flex: none; }
 
   main {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

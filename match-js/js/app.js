@@ -87,6 +87,17 @@
   // file:// 下 fetch 会被浏览器拦住，自动退回 js/data/*.js 里的内联数据。
   var loadToken = 0;
 
+  // 切换股票的轻量反馈：手机上点按是否生效一目了然
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = $('switchToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
+  }
+
   function selectStock(code) {
     var meta = window.loadZB(code);
     if (!meta) return;
@@ -94,15 +105,14 @@
     document.querySelectorAll('#stocks button').forEach(function (b) {
       b.classList.toggle('active', b.dataset.code === code);
     });
+    // 先用内联数据立即切换，不等网络；CSV 到货后再无感升级。
+    applyStock(code, meta);
+    toast(meta.name + ' · 回放已重置');
     var ready = window.loadZBCsv ? window.loadZBCsv(code) : Promise.resolve(null);
     ready.then(function (ticks) {
-      if (token !== loadToken) return;
-      if (ticks && ticks.length) {
-        meta.ticks = ticks;
-        console.info('[match-js] ' + code + ' 逐笔来自 data/zb-' + code + '.csv（原始 CSV，' + ticks.length + ' 笔）');
-      } else {
-        console.info('[match-js] ' + code + ' 逐笔来自 js/data/' + code + '.js（内联数据，' + meta.ticks.length + ' 笔）');
-      }
+      if (token !== loadToken || !ticks || !ticks.length) return;
+      meta.ticks = ticks;
+      console.info('[match-js] ' + code + ' 逐笔来自 data/zb-' + code + '.csv（原始 CSV，' + ticks.length + ' 笔）');
       applyStock(code, meta);
     });
   }
@@ -636,6 +646,8 @@
   // 初始化
   // ------------------------------------------------------------------
   function init() {
+    // iOS 上 :active 按压反馈需要页面存在 touchstart 监听才生效
+    document.addEventListener('touchstart', function () {}, { passive: true });
     var nav = $('stocks');
     STOCKS.forEach(function (s) {
       var b = document.createElement('button');
