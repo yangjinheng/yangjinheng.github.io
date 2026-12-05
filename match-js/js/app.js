@@ -105,10 +105,45 @@
     return code;
   }
 
+  // 600519 逐笔约 4.6MB，弱网/低内存手机上首屏同步加载可能失败：
+  // 改为按需异步加载，失败后再点一次即重试。
+  var DATA_V = '21';
+  var dataLoading = {};
+  function loadStockData(code) {
+    if (window.loadZB(code)) return Promise.resolve(true);
+    if (dataLoading[code]) return dataLoading[code];
+    dataLoading[code] = new Promise(function (resolve) {
+      var s = document.createElement('script');
+      s.src = 'js/data/' + code + '.js?v=' + DATA_V;
+      s.onload = function () { resolve(!!window.loadZB(code)); };
+      s.onerror = function () { delete dataLoading[code]; resolve(false); };
+      document.head.appendChild(s);
+    });
+    return dataLoading[code];
+  }
+
   function selectStock(code) {
     var meta = window.loadZB(code);
     if (!meta) {
-      toast(stockName(code) + ' 数据加载失败，请刷新重试');
+      var loadTok = ++loadToken;
+      toast(stockName(code) + ' 数据加载中…');
+      loadStockData(code).then(function (ok) {
+        if (loadTok !== loadToken) return;
+        if (ok) { selectStock(code); return; }
+        if (!state.code) {
+          // 首屏默认股票加载失败：回退到已就绪的股票
+          var fallback = null;
+          for (var i = 0; i < STOCKS.length; i++) {
+            if (STOCKS[i].code !== code && window.loadZB(STOCKS[i].code)) { fallback = STOCKS[i]; break; }
+          }
+          if (fallback) {
+            selectStock(fallback.code);
+            toast(stockName(code) + ' 数据加载失败，已切换到' + fallback.name);
+            return;
+          }
+        }
+        toast(stockName(code) + ' 数据加载失败，请检查网络后重试');
+      });
       return;
     }
     var token = ++loadToken;
@@ -711,14 +746,8 @@
       });
     });
 
-    // 默认选中第一只可用的股票；数据文件加载失败时明确提示而不是静默
-    var ready = STOCKS.filter(function (s) { return !!window.loadZB(s.code); });
-    if (ready.length) {
-      selectStock(ready[0].code);
-      toast('match-js v20 · 数据已就绪');
-    } else {
-      toast('行情数据加载失败，请刷新重试');
-    }
+    // 默认茅台；其数据按需异步加载，失败自动回退到已就绪的股票
+    selectStock(STOCKS[0].code);
   }
 
   if (document.readyState === 'loading') {
