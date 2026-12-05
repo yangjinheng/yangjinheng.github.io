@@ -676,6 +676,44 @@
     state.side = $("demo-side").value;
   });
 
+  // ---------- 章节导航与阅读进度 ----------
+  const progressEl = $("read-progress");
+  const chips = Array.from(document.querySelectorAll(".section-chip"));
+  const sections = chips
+    .map((chip) => document.querySelector(chip.getAttribute("href")))
+    .filter(Boolean);
+  let readingQueued = false;
+
+  function updateReading() {
+    readingQueued = false;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressEl.style.transform = `scaleX(${ratio})`;
+
+    const line = window.scrollY + 140;
+    let current = sections[0];
+    sections.forEach((section) => {
+      if (section.offsetTop <= line) current = section;
+    });
+    chips.forEach((chip) => {
+      chip.classList.toggle(
+        "is-active",
+        chip.getAttribute("href") === `#${current.id}`,
+      );
+    });
+  }
+
+  function requestReading() {
+    if (readingQueued) return;
+    readingQueued = true;
+    requestAnimationFrame(updateReading);
+  }
+
+  window.addEventListener("scroll", requestReading, { passive: true });
+  window.addEventListener("resize", requestReading);
+  updateReading();
+
   // ---------- 初始化 ----------
   state.collectHistory = clearing() ? [clearing().priceCents] : [];
   renderAll();

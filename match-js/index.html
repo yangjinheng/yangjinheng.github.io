@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>match-js · 逐笔回放与下单模拟</title>
+<link rel="stylesheet" href="css/app.css?v=16">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">match-js <span>2026-12-04</span></div>
+  <div class="transport">
+    <button id="play" type="button">▶ 播放</button>
+    <input id="slider" type="range" min="0" max="1000" value="0">
+    <select id="speed" title="播放速度">
+      <option value="1">1×</option>
+      <option value="10">10×</option>
+      <option value="60" selected>60×</option>
+      <option value="300">300×</option>
+    </select>
+  </div>
+  <nav class="stocks" id="stocks"></nav>
+  <div class="phase" id="phase">集合竞价</div>
+  <div class="clock" id="clock">09:15:00.000</div>
+</header>
+
+<main>
+  <section class="panel chart-panel">
+    <div class="chart-head">
+      <div class="chart-tabs" id="chartTabs">
+        <button type="button" data-mode="line" class="active">分时</button>
+        <button type="button" data-mode="sec">秒K</button>
+        <button type="button" data-mode="min">分钟K</button>
+      </div>
+      <div class="chart-legend" id="chartLegend"></div>
+      <div class="time-meta" id="timeMeta"></div>
+    </div>
+    <canvas id="chart"></canvas>
+  </section>
+
+  <section class="panel book-panel">
+    <div class="panel-head">
+      <h2>盘口</h2>
+      <div class="quote">
+        <span id="lastPrice">--</span>
+        <span id="quoteNote" class="note"></span>
+      </div>
+    </div>
+    <div class="book" id="book"></div>
+  </section>
+
+  <section class="panel order-panel">
+    <h2>下单</h2>
+    <form id="orderForm" autocomplete="off">
+      <div class="row">
+        <label>方向</label>
+        <div class="segmented" id="sideSeg">
+          <button type="button" data-side="B" class="active">买入</button>
+          <button type="button" data-side="S">卖出</button>
+        </div>
+      </div>
+      <div class="row"><label>价格</label><input id="price" type="number" step="0.01" min="0.01" inputmode="decimal"></div>
+      <div class="quick" id="quickPrice">
+        <button type="button" data-p="bid">买一</button>
+        <button type="button" data-p="ask">卖一</button>
+        <button type="button" data-p="zt">涨停</button>
+        <button type="button" data-p="dt">跌停</button>
+      </div>
+      <div class="row"><label>数量</label><input id="volume" type="number" step="100" min="100" value="100" inputmode="numeric"></div>
+      <div class="row"><label>金额</label><div class="amount" id="amount">--</div></div>
+      <div class="hint" id="limitHint"></div>
+      <button class="submit" type="submit">下单</button>
+    </form>
+    <div class="result" id="result"></div>
+    <h3>我的委托</h3>
+    <div class="orders" id="myOrders"></div>
+    <button class="ghost" id="reset">重置模拟委托</button>
+  </section>
+</main>
+
+<script src="js/data/600519.js?v=16"></script>
+<script src="js/data/001259.js?v=16"></script>
+<script src="js/zb.js?v=16"></script>
+<script src="js/aucc.js?v=16"></script>
+<script src="js/cucc.js?v=16"></script>
+<script src="js/chart.js?v=16"></script>
+<script src="js/app.js?v=16"></script>
+</body>
+</html>

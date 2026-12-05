@@ -23,7 +23,7 @@ window.AI_HOME_DATA = {
     {
       id: "match-rules",
       name: "A股撮合规则与撮合算法",
-      url: "match/",
+      url: "../match/",
       domain: "yangjinheng.github.io",
       category: "finance",
       description:
@@ -33,7 +33,7 @@ window.AI_HOME_DATA = {
     {
       id: "lingoflow",
       name: "LingoFlow 语流",
-      url: "english-labs/",
+      url: "../english-labs/",
       domain: "yangjinheng.github.io",
       category: "learning",
       description:

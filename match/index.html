@@ -13,10 +13,22 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="back-link" href="../">← AI Home</a>
+      <a class="back-link" href="../ai-home/">← AI Home</a>
       <span class="topbar-title">撮合规则解读</span>
     </div>
+    <span class="read-progress" id="read-progress" aria-hidden="true"></span>
   </header>
+
+  <nav class="section-nav" aria-label="章节导航">
+    <div class="section-nav-inner">
+      <a class="section-chip" href="#s01"><span>01</span>流程</a>
+      <a class="section-chip" href="#s02"><span>02</span>基础规则</a>
+      <a class="section-chip" href="#s03"><span>03</span>算法</a>
+      <a class="section-chip" href="#s04"><span>04</span>沪深差异</a>
+      <a class="section-chip" href="#s05"><span>05</span>演示</a>
+      <a class="section-chip" href="#s06"><span>06</span>答疑</a>
+    </div>
+  </nav>
 
   <main id="main" class="page">
     <section class="match-panel">
@@ -376,7 +388,7 @@
             <div class="match-book-title">候选价格与可成交量（股）</div>
             <table>
               <thead>
-                <tr><th>候选价格</th><th>买入累计（≥ 该价）</th><th>卖出累计（≤ 该价）</th><th>可成交量</th></tr>
+                <tr><th>候选价格</th><th>买入累计<span class="th-sub">（≥ 该价）</span></th><th>卖出累计<span class="th-sub">（≤ 该价）</span></th><th>可成交量</th></tr>
               </thead>
               <tbody id="calc-body"></tbody>
             </table>
@@ -385,6 +397,7 @@
           <div class="match-result" id="demo-result"></div>
 
           <p class="match-demo-note">演示中的价格与数量仅用于说明撮合逻辑；集合竞价并列价格按沪市规则简化处理（未成交量最小，仍并列取中间价）。</p>
+          <p class="match-demo-note">想用真实逐笔数据回放全天行情、并在实时盘口上模拟限价单撮合？前往 <a href="../match-js/">match-js · 逐笔回放与下单模拟</a>。</p>
         </div>
       </section>
 

@@ -160,6 +160,26 @@ code {
   text-decoration: none;
 }
 
+.app-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background: var(--surface);
+  color: var(--fg);
+}
+
 .icon-btn {
   display: grid;
   place-items: center;

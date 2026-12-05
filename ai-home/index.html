@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Home · AI 项目与资源索引</title>
+    <meta
+      name="description"
+      content="一个持续维护的 AI 项目与资源索引：课程、前端、爬虫、模型平台、开发文档与工具。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23171717'/%3E%3Ctext%20x='32'%20y='43'%20text-anchor='middle'%20font-family='-apple-system,Segoe%20UI,Roboto,sans-serif'%20font-size='27'%20font-weight='600'%20fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="app-bar">
+      <div class="container app-bar__inner">
+        <a class="brand" href="#top">AI Home</a>
+
+        <div class="app-bar__actions">
+          <a class="nav-link" href="../">导航</a>
+          <button
+            class="icon-btn"
+            id="theme-toggle"
+          type="button"
+          aria-label="切换到深色模式"
+          aria-pressed="false"
+        >
+          <svg
+            class="icon icon--moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg
+            class="icon icon--sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="M4.93 4.93l1.41 1.41" />
+            <path d="M17.66 17.66l1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="M6.34 17.66l-1.41 1.41" />
+            <path d="M19.07 4.93l-1.41 1.41" />
+          </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container layout">
+        <section class="intro" id="top" aria-label="简介与搜索">
+          <h1 class="intro__title">AI 资源索引</h1>
+          <p class="intro__lead">课程、前端、爬虫、模型平台与开发文档，持续更新。</p>
+
+          <div class="search" role="search">
+            <svg
+              class="search__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input
+              class="search__input"
+              id="search"
+              type="search"
+              placeholder="搜索站点、标签或关键词…"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="搜索站点"
+            />
+            <button class="search__clear" id="search-clear" type="button" aria-label="清除搜索" hidden>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="分类目录">
+          <p class="sidebar__label">目录</p>
+          <div class="filters" id="filters" role="toolbar" aria-label="按分类筛选"></div>
+        </aside>
+
+        <section class="catalog" aria-label="站点列表">
+          <p class="results-meta" id="results-count" aria-live="polite"></p>
+
+          <div class="sites" id="grid"></div>
+
+          <div class="empty" id="empty" hidden>
+            <p class="empty__title">没有找到匹配的站点</p>
+            <p class="empty__text">试试更短的关键词，或清除分类筛选。</p>
+            <button class="btn" id="reset-filters" type="button">清除搜索与筛选</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>更新于 <span id="updated">—</span> · 编辑 <code>data.js</code> 增删条目</p>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
