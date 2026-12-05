@@ -98,9 +98,19 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
   }
 
+  function stockName(code) {
+    for (var i = 0; i < STOCKS.length; i++) {
+      if (STOCKS[i].code === code) return STOCKS[i].name;
+    }
+    return code;
+  }
+
   function selectStock(code) {
     var meta = window.loadZB(code);
-    if (!meta) return;
+    if (!meta) {
+      toast(stockName(code) + ' 数据加载失败，请刷新重试');
+      return;
+    }
     var token = ++loadToken;
     document.querySelectorAll('#stocks button').forEach(function (b) {
       b.classList.toggle('active', b.dataset.code === code);
@@ -701,7 +711,14 @@
       });
     });
 
-    selectStock(STOCKS[0].code);
+    // 默认选中第一只可用的股票；数据文件加载失败时明确提示而不是静默
+    var ready = STOCKS.filter(function (s) { return !!window.loadZB(s.code); });
+    if (ready.length) {
+      selectStock(ready[0].code);
+      toast('match-js v20 · 数据已就绪');
+    } else {
+      toast('行情数据加载失败，请刷新重试');
+    }
   }
 
   if (document.readyState === 'loading') {
